@@ -204,6 +204,14 @@ function bindReportForm() {
   const form = document.getElementById("reportForm");
   if (!form) return;
 
+  const sensitiveToggle = document.getElementById("isSensitive");
+  const privateWrap = document.getElementById("privateDescriptionWrap");
+  if (sensitiveToggle && privateWrap) {
+    sensitiveToggle.addEventListener("change", () => {
+      privateWrap.hidden = !sensitiveToggle.checked;
+    });
+  }
+
   bindImagePreview();
 
   form.addEventListener("submit", async event => {
