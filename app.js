@@ -217,7 +217,20 @@ function bindReportForm() {
     try {
       const formData = new FormData(form);
       const imageFile = formData.get("image");
+      const sensitive = formData.get("is_sensitive") === "1";
+      const privateDescription = String(formData.get("private_description") || "").trim();
       let imageUrl = null;
+
+      if (sensitive && imageFile && imageFile.size > 0) {
+        throw new Error(t(
+          "لا ترفعي صورة لغرض ثمين الآن؛ نظام الصور الحالي يستخدم روابط عامة. اتركي الصورة فارغة حتى نفعّل التخزين الخاص.",
+          "Do not upload an image for a sensitive item yet; current image storage uses public URLs. Leave the image empty until private storage is configured."
+        ));
+      }
+
+      if (sensitive && privateDescription.length < 10) {
+        throw new Error(t("أضيفي وصفاً سرياً تفصيلياً لا يقل عن 10 أحرف.", "Add a private description of at least 10 characters."));
+      }
 
       if (imageFile && imageFile.size > 0) {
         showMessage(message, t("جارٍ رفع الصورة...", "Uploading image..."));
@@ -242,6 +255,8 @@ function bindReportForm() {
       delete itemData.image;
       itemData.image_url = imageUrl;
       itemData.category_id = itemData.category_id || null;
+      itemData.is_sensitive = sensitive ? 1 : 0;
+      itemData.private_description = sensitive ? privateDescription : null;
 
       showMessage(message, t("جارٍ نشر البلاغ...", "Publishing report..."));
 
@@ -449,23 +464,30 @@ async function loadPublicItems() {
 }
 
 async function makeClaim(id) {
-  if (!confirm(t(
-    "هل تريد إرسال طلب استرجاع لهذا الغرض؟",
-    "Send a return request for this item?"
-  ))) return;
+  const item = publicItems.find(entry => Number(entry.id) === Number(id));
+  if (!item) return;
 
-  const message = prompt(t(
-    "اكتب رسالة توضح سبب مطالبتك بالغرض (اختياري):",
-    "Add a short message to support your claim (optional):"
-  )) || "";
+  if (!confirm(t("هل تريد إرسال طلب استرجاع لهذا الغرض؟", "Send a return request for this item?"))) return;
 
+  let claimant_description = "";
+  if (Number(item.is_sensitive) === 1) {
+    claimant_description = prompt(t(
+      "هذا بلاغ لغرض ثمين. اكتبي وصفاً مستقلاً ودقيقاً لما تعتقدين أنه يثبت ملكيتك. يجب ألا يقل عن 20 حرفاً:",
+      "This is a sensitive item. Independently describe identifying details that support your claim. At least 20 characters:"
+    )) || "";
+    if (claimant_description.trim().length < 20) {
+      alert(t("الوصف غير كافٍ. لم يتم إرسال الطلب.", "The description is too short. The request was not sent."));
+      return;
+    }
+  }
+
+  const message = prompt(t("رسالة إضافية (اختياري):", "Additional message (optional):")) || "";
   try {
     await api("/api/claims", {
       method: "POST",
-      body: JSON.stringify({ item_id: id, message })
+      body: JSON.stringify({ item_id: id, message, claimant_description })
     });
-
-    alert(t("تم إرسال طلبك.", "Your request has been sent."));
+    alert(t("تم إرسال طلبك. سيقارن صاحب البلاغ الوصف قبل اتخاذ القرار.", "Your request has been sent. The report owner will review the description before deciding."));
   } catch (error) {
     alert(error.message);
   }
@@ -518,6 +540,17 @@ function renderClaims(id, claims, incoming) {
           }
           · ${esc(claim.message || "")}
         </p>
+        ${
+          incoming && Number(claim.is_sensitive) === 1
+            ? `<div class="claim-verification">
+                <p><strong>${t("الوصف الذي قدمه المطالب:", "Claimant's independent description:")}</strong></p>
+                <p>${esc(claim.claimant_description || t("لم يقدم وصفاً.", "No description provided."))}</p>
+                <p><strong>${t("الوصف السري المسجل للغرض:", "Owner's private item description:")}</strong></p>
+                <p>${esc(claim.private_description || "")}</p>
+                <p class="muted">${t("قارني الوصفين يدوياً وتأكدي من التفاصيل قبل اتخاذ القرار.", "Compare both descriptions yourself and verify the details before deciding.")}</p>
+              </div>`
+            : ""
+        }
         <span class="tag">${esc(claim.status)}</span>
       </div>
 
@@ -534,6 +567,11 @@ function renderClaims(id, claims, incoming) {
 }
 
 async function updateClaim(id, status) {
+  if (status === "accepted" && !confirm(t(
+    "هل قارنت الوصف الذي قدمه المطالب بالتفاصيل السرية وتحققت من ملكيته؟",
+    "Have you compared the claimant's description with the private details and verified ownership?"
+  ))) return;
+
   try {
     await api("/api/claims", {
       method: "PATCH",
