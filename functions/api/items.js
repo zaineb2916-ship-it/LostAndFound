@@ -2,7 +2,7 @@ import {json,fail,body,getUser} from "./_utils.js";
 
 export async function onRequestGet({env}) {
   const {results=[]} = await env.DB.prepare(
-    "SELECT i.id,i.title,i.description,i.location,i.item_type," +
+    "SELECT i.id,i.title,CASE WHEN i.is_sensitive=1 THEN 'تفاصيل الغرض متاحة بعد التحقق من المطالبة.' ELSE i.description END AS description,i.location,i.item_type," +
     "CASE WHEN i.is_sensitive=1 THEN NULL ELSE i.image_url END AS image_url," +
     "i.is_sensitive,i.status,i.created_at,c.name AS category_name,u.name AS owner_name " +
     "FROM Items i LEFT JOIN Categories c ON c.id=i.category_id " +
