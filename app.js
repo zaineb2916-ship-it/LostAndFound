@@ -362,7 +362,10 @@ function itemCard(item, owner = false) {
 
         ${
           owner
-            ? `<p class="muted">${t("الحالة: ", "Status: ")}${esc(item.status)}</p>`
+            ? `<p class="muted">${t("الحالة: ", "Status: ")}${esc(item.status)}</p>
+               ${Number(item.is_sensitive) === 1
+                 ? `<div class="claim-verification"><strong>${t("بلاغ حساس — الوصف السري:", "Sensitive report — private description:")}</strong><p>${esc(item.private_description || "")}</p></div>`
+                 : ""}`
             : `<button class="btn btn-outline claim-button" onclick="makeClaim(${Number(item.id)})">${t("طلب استرجاع", "Request return")}</button>`
         }
       </div>
