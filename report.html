@@ -65,10 +65,31 @@
         </option>
       </select>
 
-      <label data-ar="الوصف" data-en="Description">
-        الوصف
+      <label data-ar="الوصف العام" data-en="Public description">
+        الوصف العام
       </label>
       <textarea name="description" rows="4" maxlength="2000"></textarea>
+
+      <label class="sensitive-option">
+        <input type="checkbox" name="is_sensitive" id="isSensitive" value="1">
+        <span data-ar="هذا الغرض ثمين أو يحتوي على تفاصيل يجب عدم كشفها للعامة"
+              data-en="This item is valuable or has details that must remain private">
+          هذا الغرض ثمين أو يحتوي على تفاصيل يجب عدم كشفها للعامة
+        </span>
+      </label>
+
+      <div id="privateDescriptionWrap" hidden>
+        <label data-ar="الوصف السري (لا يظهر للزوار)" data-en="Private description (not shown publicly)">
+          الوصف السري (لا يظهر للزوار)
+        </label>
+        <textarea name="private_description" id="privateDescription" rows="5" maxlength="2000"
+          data-ar-placeholder="اكتبي تفاصيل دقيقة لا يعرفها إلا صاحب الغرض، مثل علامات مميزة أو محتويات أو خدوش..."
+          data-en-placeholder="Enter identifying details only the owner should know..."></textarea>
+        <p class="muted" data-ar="لا تذكري هذه التفاصيل في الوصف العام. سيُطلب من المطالب تقديم وصف مستقل لمقارنته بها."
+           data-en="Do not include these details in the public description. Claimants will provide an independent description for comparison.">
+          لا تذكري هذه التفاصيل في الوصف العام. سيُطلب من المطالب تقديم وصف مستقل لمقارنته بها.
+        </p>
+      </div>
 
       <label data-ar="مكان الفقد أو العثور" data-en="Location">
         مكان الفقد أو العثور
