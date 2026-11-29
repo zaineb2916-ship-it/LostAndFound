@@ -1659,3 +1659,56 @@ html[dir="ltr"] .object-lock {
     animation-duration: 0.01ms !important;
   }
 }
+
+
+/* ---------- حماية بلاغات الأغراض الثمينة ---------- */
+.form-card .sensitive-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px;
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  background: #fffaf0;
+  line-height: 1.7;
+  cursor: pointer;
+}
+
+.form-card .sensitive-option input[type="checkbox"] {
+  width: 18px;
+  min-width: 18px;
+  min-height: 18px;
+  margin: 2px 0 0;
+  padding: 0;
+  accent-color: var(--navy);
+}
+
+#privateDescriptionWrap {
+  padding: 14px;
+  border: 1px dashed var(--gold);
+  border-radius: 10px;
+  background: #fffdf8;
+}
+
+#privateDescriptionWrap[hidden] {
+  display: none !important;
+}
+
+#privateDescriptionWrap .muted {
+  text-align: start;
+  line-height: 1.7;
+}
+
+.claim-verification {
+  margin: 12px 0;
+  padding: 14px;
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  background: #fffaf0;
+  overflow-wrap: anywhere;
+}
+
+.claim-verification p {
+  margin: 7px 0;
+  line-height: 1.7;
+}
