@@ -586,7 +586,7 @@ async function updateClaim(id, status) {
   try {
     await api("/api/claims", {
       method: "PATCH",
-      body: JSON.stringify({ claim_id: id, status })
+      body: JSON.stringify({ claim_id: id, status, owner_confirmed: status === "accepted" })
     });
 
     loadDashboard();
