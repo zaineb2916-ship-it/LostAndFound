@@ -46,15 +46,23 @@ export async function onRequestPatch({request,env}) {
   }
 
   const claim = await env.DB.prepare(
-    "SELECT c.id,c.status,c.claimant_description,i.user_id AS owner_id,i.id AS item_id,i.is_sensitive " +
+    "SELECT c.id,c.status,c.claimant_description,i.user_id AS owner_id,i.id AS item_id,i.is_sensitive,i.private_description " +
     "FROM Claims c JOIN Items i ON i.id=c.item_id WHERE c.id=?"
   ).bind(id).first();
 
   if (!claim || claim.owner_id !== user.id) return fail("لا تملك صلاحية تعديل هذا الطلب.",403);
   if (claim.status !== "pending") return fail("تمت معالجة هذا الطلب مسبقاً.",409);
 
-  if (d.status === "accepted" && claim.is_sensitive && (!claim.claimant_description || claim.claimant_description.trim().length < 20)) {
-    return fail("لا يمكن قبول المطالبة بغرض ثمين دون وصف مستقل وكافٍ من صاحب المطالبة.");
+  if (d.status === "accepted" && claim.is_sensitive) {
+    if (!claim.private_description || claim.private_description.trim().length < 10) {
+      return fail("لا يمكن قبول المطالبة قبل تسجيل الوصف السري للغرض في البلاغ.");
+    }
+    if (!claim.claimant_description || claim.claimant_description.trim().length < 20) {
+      return fail("لا يمكن قبول المطالبة بغرض ثمين دون وصف مستقل وكافٍ من صاحب المطالبة.");
+    }
+    if (d.owner_confirmed !== true) {
+      return fail("يجب تأكيد مراجعة الوصفين يدوياً قبل قبول المطالبة.");
+    }
   }
 
   await env.DB.prepare("UPDATE Claims SET status=? WHERE id=?").bind(d.status,id).run();
