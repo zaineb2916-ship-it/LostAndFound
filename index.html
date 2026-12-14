@@ -79,40 +79,43 @@
     </section>
 
  
-    <!-- لوحة المهام الرئيسية -->
+    <!-- أقسام المهام الرئيسية -->
     <section class="home-tasks" id="tasks">
       <div class="container">
-        <div class="market-section-heading">
+        <div class="tasks-heading">
           <div>
-            <span class="section-kicker" data-ar="ابدأ من هنا" data-en="GET STARTED">ابدأ من هنا</span>
-            <h2 data-ar="ماذا تريد أن تفعل؟" data-en="What would you like to do?">ماذا تريد أن تفعل؟</h2>
+            <span class="section-kicker" data-ar="خدمات لقيناه" data-en="LAQEENAH SERVICES">خدمات لقيناه</span>
+            <h2 data-ar="اختر ما تريد القيام به" data-en="Choose what you want to do">اختر ما تريد القيام به</h2>
+            <p data-ar="قسمنا المنصة إلى خطوات واضحة لتصل إلى الخدمة بسرعة." data-en="Clear sections help you reach the service you need.">قسمنا المنصة إلى خطوات واضحة لتصل إلى الخدمة بسرعة.</p>
           </div>
-          <span class="market-hint" data-ar="جميع الخدمات والأقسام في مكان واحد" data-en="All services in one place">جميع الخدمات والأقسام في مكان واحد</span>
         </div>
-        <div class="home-task-grid">
-          <button type="button" class="home-task-card" onclick="filterPublicItems('lost'); document.getElementById('latest').scrollIntoView({behavior:'smooth'});">
-            <span class="home-task-icon"><span class="task-symbol">⌕</span></span>
-            <strong data-ar="أبحث عن غرض مفقود" data-en="Find a lost item">أبحث عن غرض مفقود</strong>
-            <small data-ar="تصفح بلاغات المفقودات" data-en="Browse lost item reports">تصفح بلاغات المفقودات</small>
-            <span class="home-task-action" data-ar="عرض المفقودات ←" data-en="View lost items →">عرض المفقودات ←</span>
+
+        <div class="task-primary-grid">
+          <button type="button" class="task-feature task-lost" onclick="filterPublicItems('lost'); document.getElementById('latest').scrollIntoView({behavior:'smooth'});">
+            <span class="task-feature-top"><span class="task-feature-icon">⌕</span><span class="task-number">01</span></span>
+            <span class="task-feature-title" data-ar="أبحث عن شيء فقدته" data-en="I lost something">أبحث عن شيء فقدته</span>
+            <span class="task-feature-desc" data-ar="اعثر على بلاغات الأغراض المفقودة، وابحث حسب النوع والمنطقة." data-en="Browse lost item reports and search by category or area.">اعثر على بلاغات الأغراض المفقودة، وابحث حسب النوع والمنطقة.</span>
+            <span class="task-feature-link" data-ar="تصفح المفقودات ←" data-en="Browse lost items →">تصفح المفقودات ←</span>
           </button>
-          <button type="button" class="home-task-card" onclick="filterPublicItems('found'); document.getElementById('latest').scrollIntoView({behavior:'smooth'});">
-            <span class="home-task-icon"><span class="task-symbol">✓</span></span>
-            <strong data-ar="عثرت على غرض" data-en="I found an item">عثرت على غرض</strong>
-            <small data-ar="تصفح بلاغات الموجودات" data-en="Browse found item reports">تصفح بلاغات الموجودات</small>
-            <span class="home-task-action" data-ar="عرض الموجودات ←" data-en="View found items →">عرض الموجودات ←</span>
+
+          <button type="button" class="task-feature task-found" onclick="filterPublicItems('found'); document.getElementById('latest').scrollIntoView({behavior:'smooth'});">
+            <span class="task-feature-top"><span class="task-feature-icon">✓</span><span class="task-number">02</span></span>
+            <span class="task-feature-title" data-ar="وجدت شيئاً يخص شخصاً آخر" data-en="I found something">وجدت شيئاً يخص شخصاً آخر</span>
+            <span class="task-feature-desc" data-ar="تصفح بلاغات الموجودات وساعد في إعادة الأغراض إلى أصحابها." data-en="Browse found items and help return them to their owners.">تصفح بلاغات الموجودات وساعد في إعادة الأغراض إلى أصحابها.</span>
+            <span class="task-feature-link" data-ar="تصفح الموجودات ←" data-en="Browse found items →">تصفح الموجودات ←</span>
           </button>
-          <a class="home-task-card" href="report.html">
-            <span class="home-task-icon"><span class="task-symbol">＋</span></span>
-            <strong data-ar="أضف بلاغاً جديداً" data-en="Post a new report">أضف بلاغاً جديداً</strong>
-            <small data-ar="سجّل غرضاً مفقوداً أو موجوداً" data-en="Report a lost or found item">سجّل غرضاً مفقوداً أو موجوداً</small>
-            <span class="home-task-action" data-ar="ابدأ إضافة البلاغ ←" data-en="Create a report →">ابدأ إضافة البلاغ ←</span>
+        </div>
+
+        <div class="task-secondary-grid">
+          <a class="task-utility" href="report.html">
+            <span class="task-utility-icon">＋</span>
+            <span class="task-utility-copy"><strong data-ar="إضافة بلاغ جديد" data-en="Add a new report">إضافة بلاغ جديد</strong><small data-ar="سجّل غرضاً مفقوداً أو عثرت عليه" data-en="Report a lost or found item">سجّل غرضاً مفقوداً أو عثرت عليه</small></span>
+            <span class="task-utility-arrow">←</span>
           </a>
-          <a class="home-task-card" href="dashboard.html">
-            <span class="home-task-icon"><span class="task-symbol">▦</span></span>
-            <strong data-ar="إدارة بلاغاتي" data-en="Manage my reports">إدارة بلاغاتي</strong>
-            <small data-ar="تابع بلاغاتك وطلبات الاسترداد" data-en="Track reports and claims">تابع بلاغاتك وطلبات الاسترداد</small>
-            <span class="home-task-action" data-ar="فتح لوحة المستخدم ←" data-en="Open dashboard →">فتح لوحة المستخدم ←</span>
+          <a class="task-utility" href="dashboard.html">
+            <span class="task-utility-icon">▦</span>
+            <span class="task-utility-copy"><strong data-ar="لوحة المستخدم" data-en="My dashboard">لوحة المستخدم</strong><small data-ar="تابع بلاغاتك وطلبات الاسترداد" data-en="Manage your reports and claims">تابع بلاغاتك وطلبات الاسترداد</small></span>
+            <span class="task-utility-arrow">←</span>
           </a>
         </div>
       </div>
