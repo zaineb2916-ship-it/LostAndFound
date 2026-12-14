@@ -1712,3 +1712,210 @@ html[dir="ltr"] .object-lock {
   margin: 7px 0;
   line-height: 1.7;
 }
+
+
+/* ---------- 20. تحسينات التوافق مع الهواتف والأجهزة اللوحية ---------- */
+
+/* توحيد شريط التنقل في الصفحات التي لا تستخدم nav-container */
+.topbar:has(> .brand) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px max(14px, calc((100% - 1160px) / 2));
+}
+
+.topbar:has(> .brand) > nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.topbar:has(> .brand) > nav a {
+  color: #526174;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.topbar:has(> .brand) > nav a:hover {
+  color: var(--gold);
+}
+
+body,
+main,
+section,
+.container,
+.form-card,
+.auth-card {
+  min-width: 0;
+}
+
+input,
+textarea,
+select,
+button {
+  max-width: 100%;
+}
+
+textarea {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .topbar:has(> .brand) {
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    row-gap: 10px;
+  }
+
+  .topbar:has(> .brand) > nav {
+    order: 3;
+    flex: 1 0 100%;
+    justify-content: center;
+    gap: 12px 20px;
+    padding-top: 9px;
+    border-top: 1px solid var(--line);
+  }
+
+  .topbar:has(> .brand) > nav a {
+    font-size: 12px;
+  }
+
+  .topbar:has(> .brand) > .top-actions {
+    margin-inline-start: auto;
+  }
+
+  .nav-container {
+    column-gap: 10px;
+  }
+
+  .nav-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .dashboard {
+    padding: 24px 0 45px;
+  }
+
+  .dashboard .container {
+    width: calc(100% - 24px);
+  }
+
+  .dashboard .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .dashboard .section-heading .btn {
+    align-self: flex-start;
+  }
+
+  .claim-actions {
+    width: 100%;
+  }
+
+  .claim-actions button {
+    min-height: 40px;
+  }
+
+  .form-card,
+  .auth-card {
+    width: 100%;
+  }
+
+  .form-card form,
+  .auth-card form {
+    min-width: 0;
+  }
+
+  .form-card input,
+  .form-card textarea,
+  .form-card select,
+  .auth-card input,
+  .auth-card textarea,
+  .auth-card select {
+    font-size: 16px;
+  }
+
+  .sensitive-option {
+    align-items: flex-start;
+  }
+
+  .sensitive-option span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .footer {
+    padding: 22px 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .topbar:has(> .brand) {
+    column-gap: 8px;
+  }
+
+  .topbar:has(> .brand) > nav {
+    justify-content: space-around;
+    gap: 8px;
+  }
+
+  .topbar:has(> .brand) > nav a {
+    font-size: 11px;
+  }
+
+  .top-actions {
+    flex-wrap: wrap;
+  }
+
+  .nav-actions {
+    gap: 6px;
+  }
+
+  .nav-actions > a,
+  .nav-actions > button {
+    white-space: nowrap;
+  }
+
+  .dashboard .section {
+    padding: 14px;
+  }
+
+  .welcome-row {
+    padding: 18px;
+  }
+
+  .welcome-row .btn {
+    width: 100%;
+  }
+
+  .claim-row {
+    padding: 12px;
+  }
+
+  .claim-actions button {
+    flex: 1 1 auto;
+  }
+
+  .item-content .btn,
+  .item-card .btn {
+    width: 100%;
+  }
+}
+
+/* منع تمدد العناصر خارج عرض الشاشة */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
