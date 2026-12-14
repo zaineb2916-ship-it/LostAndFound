@@ -2050,3 +2050,52 @@ body {
   .topbar:not(:has(.nav-container)) > .top-actions,
   .topbar:not(:has(.nav-container)) > #langBtn { order: 4; }
 }
+
+
+/* تصنيف البلاغات حسب نوع الغرض والمنطقة */
+.report-select-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+}
+
+.filter-select-label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 145px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.filter-select-label select {
+  width: 100%;
+  min-height: 43px;
+  padding: 8px 30px 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--white);
+  color: var(--navy);
+  font: inherit;
+  font-size: 13px;
+}
+
+.filter-select-label select:focus {
+  outline: 2px solid rgba(201, 157, 81, .35);
+  border-color: var(--gold);
+}
+
+@media (max-width: 700px) {
+  .report-select-filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .filter-select-label { min-width: 0; }
+}
+
+@media (max-width: 380px) {
+  .report-select-filters { grid-template-columns: 1fr; }
+}
