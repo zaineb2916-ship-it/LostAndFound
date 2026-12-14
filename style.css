@@ -1919,3 +1919,128 @@ body {
   max-width: 100%;
   overflow-x: hidden;
 }
+
+
+/* ---------- 21. قائمة تنقل جانبية/منسدلة للهواتف ---------- */
+.mobile-menu-toggle {
+  display: none;
+  width: 42px;
+  height: 40px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--navy);
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .mobile-menu-toggle {
+    display: inline-flex;
+    order: 2;
+    margin-inline-start: auto;
+  }
+
+  /* الصفحة الرئيسية */
+  .nav-container .nav-links {
+    display: none;
+    order: 5;
+    flex: 1 0 100%;
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .nav-container.mobile-menu-open .nav-links {
+    display: flex;
+  }
+
+  .nav-container .nav-links a {
+    display: block;
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+  }
+
+  .nav-container .nav-links a:last-child {
+    border-bottom: 0;
+  }
+
+  /* صفحات لوحة التحكم وإضافة البلاغ */
+  .topbar:not(:has(.nav-container)) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 14px;
+  }
+
+  .topbar:not(:has(.nav-container)) > nav {
+    display: none;
+    order: 5;
+    flex: 1 0 100%;
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .topbar:not(:has(.nav-container)):has(.mobile-menu-open) > nav {
+    display: flex;
+  }
+
+  .topbar:not(:has(.nav-container)) > nav a {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+  }
+
+  .topbar:not(:has(.nav-container)) > nav a:last-child {
+    border-bottom: 0;
+  }
+
+  .topbar:not(:has(.nav-container)) > .top-actions,
+  .topbar:not(:has(.nav-container)) > #langBtn {
+    margin-inline-start: auto;
+  }
+
+  .topbar:not(:has(.nav-container)) > .mobile-menu-toggle {
+    order: 3;
+    margin-inline-start: 0;
+  }
+
+  .nav-container .mobile-menu-toggle {
+    order: 2;
+  }
+
+  .nav-container .nav-actions {
+    order: 3;
+    margin-inline-start: 0;
+  }
+
+  .nav-container .brand {
+    order: 1;
+  }
+}
+
+@media (min-width: 701px) {
+  .mobile-menu-toggle {
+    display: none !important;
+  }
+}
