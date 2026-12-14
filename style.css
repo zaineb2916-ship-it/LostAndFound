@@ -2044,3 +2044,9 @@ body {
     display: none !important;
   }
 }
+
+@media (max-width: 700px) {
+  .topbar:not(:has(.nav-container)) > .brand { order: 1; }
+  .topbar:not(:has(.nav-container)) > .top-actions,
+  .topbar:not(:has(.nav-container)) > #langBtn { order: 4; }
+}
