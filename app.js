@@ -51,6 +51,10 @@ document.addEventListener("DOMContentLoaded", () => {
   if (searchInput) {
     searchInput.addEventListener("input", renderPublicItems);
   }
+  ["categoryFilter", "locationFilter"].forEach(id => {
+    const select = document.getElementById(id);
+    if (select) select.addEventListener("change", renderPublicItems);
+  });
 
   // تحديث روابط الصفحة الرئيسية وفق حالة تسجيل الدخول
   if (document.getElementById("loginLink")) {
@@ -414,6 +418,10 @@ function renderPublicItems() {
 
   const searchInput = document.getElementById("reportSearch");
   const searchText = normalizeSearch(searchInput ? searchInput.value : "");
+  const categorySelect = document.getElementById("categoryFilter");
+  const locationSelect = document.getElementById("locationFilter");
+  const selectedCategory = categorySelect ? categorySelect.value : "all";
+  const selectedLocation = locationSelect ? locationSelect.value : "all";
 
   const filtered = publicItems.filter(item => {
     const matchesType =
@@ -427,7 +435,12 @@ function renderPublicItems() {
       item.owner_name
     ].filter(Boolean).join(" "));
 
-    return matchesType && searchableText.includes(searchText);
+    const matchesCategory = selectedCategory === "all" ||
+      String(item.category_name || "") === selectedCategory;
+    const matchesLocation = selectedLocation === "all" ||
+      String(item.location || "") === selectedLocation;
+    return matchesType && matchesCategory && matchesLocation &&
+      searchableText.includes(searchText);
   });
 
   if (filtered.length) {
@@ -461,6 +474,47 @@ function renderPublicItems() {
   }
 }
 
+function populatePublicFilters() {
+  const categorySelect = document.getElementById("categoryFilter");
+  const locationSelect = document.getElementById("locationFilter");
+  if (!categorySelect || !locationSelect) return;
+
+  const oldCategory = categorySelect.value || "all";
+  const oldLocation = locationSelect.value || "all";
+  const categories = [...new Set(publicItems.map(item => String(item.category_name || "").trim()).filter(Boolean))].sort();
+  const locations = [...new Set(publicItems.map(item => String(item.location || "").trim()).filter(Boolean))].sort();
+
+  categorySelect.replaceChildren();
+  locationSelect.replaceChildren();
+
+  const categoryAll = document.createElement("option");
+  categoryAll.value = "all";
+  categoryAll.textContent = t("كل الأنواع", "All categories");
+  categorySelect.appendChild(categoryAll);
+
+  categories.forEach(name => {
+    const option = document.createElement("option");
+    option.value = name;
+    option.textContent = name;
+    categorySelect.appendChild(option);
+  });
+
+  const locationAll = document.createElement("option");
+  locationAll.value = "all";
+  locationAll.textContent = t("كل المناطق", "All areas");
+  locationSelect.appendChild(locationAll);
+
+  locations.forEach(name => {
+    const option = document.createElement("option");
+    option.value = name;
+    option.textContent = name;
+    locationSelect.appendChild(option);
+  });
+
+  categorySelect.value = categories.includes(oldCategory) ? oldCategory : "all";
+  locationSelect.value = locations.includes(oldLocation) ? oldLocation : "all";
+}
+
 function filterPublicItems(type) {
   if (!["all", "lost", "found"].includes(type)) return;
 
@@ -473,6 +527,10 @@ function clearPublicSearch() {
   if (input) input.value = "";
 
   publicFilter = "all";
+  const categorySelect = document.getElementById("categoryFilter");
+  const locationSelect = document.getElementById("locationFilter");
+  if (categorySelect) categorySelect.value = "all";
+  if (locationSelect) locationSelect.value = "all";
   renderPublicItems();
 }
 
@@ -489,6 +547,7 @@ async function loadPublicItems() {
   try {
     const data = await api("/api/items");
     publicItems = Array.isArray(data.items) ? data.items : [];
+    populatePublicFilters();
     renderPublicItems();
   } catch (error) {
     console.error("Loading public items failed:", error);
