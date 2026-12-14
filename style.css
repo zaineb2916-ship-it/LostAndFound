@@ -2341,3 +2341,30 @@ body {
   .category-tile { box-shadow: none; }
   .item-content { padding: 14px; }
 }
+
+
+/* Home page task dashboard */
+.home-tasks { padding: 34px 0 24px; background: #fff; }
+.home-task-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:15px; }
+.home-task-card {
+  display:flex; flex-direction:column; align-items:flex-start; gap:9px;
+  min-height:190px; padding:20px; border:1px solid var(--line); border-radius:16px;
+  background:#fff; color:var(--ink); text-align:right; text-decoration:none;
+  font:inherit; cursor:pointer; box-shadow:0 4px 16px rgba(35,59,82,.045);
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.home-task-card:hover { transform:translateY(-3px); border-color:#c9d5df; box-shadow:0 9px 24px rgba(35,59,82,.09); }
+.home-task-icon { width:46px; height:46px; display:grid; place-items:center; border-radius:13px; background:#edf3f7; color:#36536d; }
+.task-symbol { font-size:27px; line-height:1; font-weight:700; }
+.home-task-card strong { color:var(--navy); font-size:16px; }
+.home-task-card small { color:var(--muted); font-size:13px; line-height:1.6; }
+.home-task-action { margin-top:auto; color:#9a7847; font-size:13px; font-weight:750; }
+@media (max-width:900px) { .home-task-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:520px) {
+ .home-tasks { padding:24px 0 16px; }
+ .home-task-grid { gap:10px; }
+ .home-task-card { min-height:168px; padding:14px; gap:7px; }
+ .home-task-card strong { font-size:14px; }
+ .home-task-card small,.home-task-action { font-size:11px; }
+ .home-task-icon { width:40px; height:40px; }
+}
