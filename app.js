@@ -51,6 +51,13 @@ document.addEventListener("DOMContentLoaded", () => {
     searchInput.addEventListener("input", renderPublicItems);
   }
 
+  // تحديث روابط الصفحة الرئيسية وفق حالة تسجيل الدخول
+  if (document.getElementById("loginLink")) {
+    updateHomeAuth();
+    const homeLogout = document.getElementById("homeLogoutBtn");
+    if (homeLogout) homeLogout.addEventListener("click", logout);
+  }
+
   // تحميل البلاغات من هنا أيضاً إذا كانت الصفحة الرئيسية
   if (document.getElementById("itemsGrid")) {
     loadPublicItems();
@@ -127,6 +134,29 @@ function bindAuthForm(id, url, next) {
       if (button) button.disabled = false;
     }
   });
+}
+
+async function updateHomeAuth() {
+  const loginLink = document.getElementById("loginLink");
+  const registerLink = document.getElementById("registerLink");
+  const dashboardLink = document.getElementById("dashboardLink");
+  const logoutButton = document.getElementById("homeLogoutBtn");
+
+  if (!loginLink || !registerLink || !dashboardLink || !logoutButton) return;
+
+  try {
+    await api("/api/me");
+    loginLink.style.display = "none";
+    registerLink.style.display = "none";
+    dashboardLink.style.display = "";
+    logoutButton.style.display = "";
+  } catch (error) {
+    // إذا لم توجد جلسة صالحة، نظهر روابط تسجيل الدخول فقط.
+    loginLink.style.display = "";
+    registerLink.style.display = "";
+    dashboardLink.style.display = "none";
+    logoutButton.style.display = "none";
+  }
 }
 
 async function requireLogin() {
