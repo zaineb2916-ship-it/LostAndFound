@@ -2179,3 +2179,165 @@ body {
   .market-search-field { flex-wrap: wrap; }
   .market-search-button { width: 100%; }
 }
+
+
+/* ---------- 22. تحسين الراحة البصرية ووضوح القراءة ---------- */
+:root {
+  --navy: #233b52;
+  --navy-light: #36536d;
+  --blue: #52728d;
+  --blue-light: #edf3f7;
+  --gold: #b9955b;
+  --gold-light: #f6f0e5;
+  --paper: #f5f7f8;
+  --white: #ffffff;
+  --ink: #344454;
+  --muted: #71808d;
+  --line: #e6ebef;
+  --shadow-sm: 0 2px 10px rgba(35, 59, 82, 0.045);
+  --shadow-md: 0 8px 24px rgba(35, 59, 82, 0.065);
+  --shadow-lg: 0 16px 38px rgba(35, 59, 82, 0.09);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: #f7f8f9;
+  color: var(--ink);
+  line-height: 1.8;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.topbar {
+  background: rgba(255,255,255,.97);
+  border-bottom-color: #e9edf0;
+  box-shadow: 0 2px 10px rgba(35,59,82,.025);
+}
+
+.nav-links a,
+.login-link { color: #526273; }
+.nav-links a:hover,
+.login-link:hover { color: #a98246; }
+
+.market-hero {
+  background: #f1f4f6;
+  border-bottom-color: #e8edf0;
+}
+.market-welcome h1 {
+  color: #2b4358;
+  font-weight: 750;
+  letter-spacing: 0;
+}
+.market-welcome p { color: #6e7d89; }
+.market-kicker,
+.section-kicker { color: #a98246; }
+
+.market-search-panel {
+  border-color: #e5eaee;
+  box-shadow: 0 5px 18px rgba(35,59,82,.055);
+}
+.market-search-field input { color: #344454; }
+.market-search-field input::placeholder { color: #9aa5ae; }
+.market-add-button {
+  background: #b9955b;
+  color: #fff;
+}
+.market-add-button:hover { background: #a98246; }
+
+.market-shortcut {
+  background: #fff;
+  border-color: #e2e8ed;
+  color: #5c6b78;
+}
+.market-shortcut.active {
+  background: #314b63;
+  border-color: #314b63;
+  color: #fff;
+}
+
+.market-categories,
+.reports-section { background: #f7f8f9; }
+.market-section-heading h2,
+.section-heading h2 { color: #2e465b; }
+.category-tile {
+  background: #fff;
+  border-color: #e7ebef;
+  color: #425668;
+  box-shadow: 0 2px 8px rgba(35,59,82,.025);
+}
+.category-tile:hover {
+  border-color: #d5c19e;
+  box-shadow: 0 6px 16px rgba(35,59,82,.055);
+  transform: translateY(-1px);
+}
+.category-tile-icon {
+  background: #f5f1e9;
+  color: #a98246;
+}
+
+.item-card {
+  border-color: #e7ebef;
+  box-shadow: 0 2px 9px rgba(35,59,82,.04);
+  transition: box-shadow .2s ease, border-color .2s ease;
+}
+.item-card:hover {
+  transform: none;
+  border-color: #d9e0e6;
+  box-shadow: 0 7px 20px rgba(35,59,82,.07);
+}
+.item-content { padding: 17px; }
+.item-content h3,
+.item-card h3 { color: #2e465b; line-height: 1.55; }
+.item-content p,
+.item-card p { color: #71808d; line-height: 1.85; }
+.item-meta { color: #7a8792; }
+
+.report-search,
+.report-search:focus,
+.filter-select-label select {
+  border-color: #e2e8ed;
+  color: #405364;
+}
+.report-search:focus,
+.filter-select-label select:focus {
+  border-color: #c7ad82;
+  box-shadow: 0 0 0 3px rgba(185,149,91,.10);
+}
+.filter-btn.active { background: #314b63; border-color: #314b63; }
+.market-search-button { background: #314b63; }
+.market-search-button:hover { background: #3b5872; }
+
+.btn-primary,
+.btn-gold { background: #b9955b; color: #fff; }
+.btn-primary:hover,
+.btn-gold:hover { background: #a98246; color: #fff; }
+.btn-secondary { color: #40566a; border-color: #e2e8ed; }
+.nav-register { background: #314b63; }
+.nav-register:hover { background: #b9955b; color: #fff; }
+
+.footer { background: #eef2f4; }
+.footer p,
+.copyright { color: #788590; }
+
+:focus-visible {
+  outline: 3px solid rgba(185,149,91,.45);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .market-hero { background: #f3f5f6; }
+  .market-welcome h1 { line-height: 1.55; }
+  .market-search-panel { box-shadow: 0 3px 12px rgba(35,59,82,.045); }
+  .category-tile { box-shadow: none; }
+  .item-content { padding: 14px; }
+}
