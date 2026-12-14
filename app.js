@@ -412,6 +412,51 @@ function itemCard(item, owner = false) {
 let publicItems = [];
 let publicFilter = "all";
 
+function renderCategoryBrowse() {
+  const container = document.getElementById("categoryBrowse");
+  if (!container) return;
+  const categories = [...new Set(publicItems
+    .map(item => String(item.category_name || "").trim())
+    .filter(Boolean))].sort((a,b) => a.localeCompare(b));
+  if (!categories.length) {
+    container.innerHTML = '<p class="market-category-empty">' +
+      t("ستظهر الأقسام هنا عند توفر بلاغات مصنفة.", "Categories will appear when classified reports are available.") +
+      '</p>';
+    return;
+  }
+  container.replaceChildren();
+  const all = document.createElement("button");
+  all.type = "button";
+  all.className = "category-tile";
+  all.innerHTML = '<span class="category-tile-icon">▦</span><span></span>';
+  all.lastElementChild.textContent = t("كل الأقسام", "All categories");
+  all.addEventListener("click", () => {
+    const select = document.getElementById("categoryFilter");
+    if (select) select.value = "all";
+    renderPublicItems();
+    document.getElementById("latest")?.scrollIntoView({behavior:"smooth"});
+  });
+  container.appendChild(all);
+  categories.forEach(name => {
+    const tile = document.createElement("button");
+    tile.type = "button";
+    tile.className = "category-tile";
+    const icon = document.createElement("span");
+    icon.className = "category-tile-icon";
+    icon.textContent = "◇";
+    const label = document.createElement("span");
+    label.textContent = name;
+    tile.append(icon,label);
+    tile.addEventListener("click", () => {
+      const select = document.getElementById("categoryFilter");
+      if (select) select.value = name;
+      renderPublicItems();
+      document.getElementById("latest")?.scrollIntoView({behavior:"smooth"});
+    });
+    container.appendChild(tile);
+  });
+}
+
 function renderPublicItems() {
   const grid = document.getElementById("itemsGrid");
   if (!grid) return;
@@ -463,6 +508,13 @@ function renderPublicItems() {
       "active",
       button.dataset.filter === publicFilter
     );
+  });
+
+  document.querySelectorAll(".market-shortcut").forEach((button,index) => {
+    button.classList.toggle("active",
+      (index === 0 && publicFilter === "all") ||
+      (index === 1 && publicFilter === "lost") ||
+      (index === 2 && publicFilter === "found"));
   });
 
   const count = document.getElementById("resultsCount");
@@ -548,6 +600,7 @@ async function loadPublicItems() {
     const data = await api("/api/items");
     publicItems = Array.isArray(data.items) ? data.items : [];
     populatePublicFilters();
+    renderCategoryBrowse();
     renderPublicItems();
   } catch (error) {
     console.error("Loading public items failed:", error);
