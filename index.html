@@ -44,136 +44,49 @@
 
   <main>
 
-    <!-- الواجهة الرئيسية -->
-    <section class="hero" id="home">
-      <div class="container hero-layout">
-
-        <div class="hero-copy">
-
-          <div class="hero-label">
-            <span class="label-dot"></span>
-            <span data-ar="مجتمع يساعد بعضه" data-en="A community that helps">مجتمع يساعد بعضه</span>
-          </div>
-
-          <h1>
-            <span data-ar="فقدت شيئاً؟" data-en="Lost something?">فقدت شيئاً؟</span>
-            <span class="hero-highlight"
-              data-ar="قد تجده هنا." data-en="You may find it here.">قد تجده هنا.</span>
-          </h1>
-
-          <p class="hero-description"
-             data-ar="منصة تجمع بين من فقدوا أغراضهم ومن عثروا على أغراض الآخرين. شارك بلاغك وساهم في إعادة الأشياء إلى أصحابها."
-             data-en="A platform connecting people who lost belongings with those who found them. Share a report and help return items to their owners.">
-            منصة تجمع بين من فقدوا أغراضهم ومن عثروا على أغراض الآخرين. شارك بلاغك وساهم في إعادة الأشياء إلى أصحابها.
-          </p>
-
-          <div class="hero-buttons">
-            <a href="report.html" class="btn btn-primary">
-              <span data-ar="أضف بلاغاً الآن" data-en="Post a report">أضف بلاغاً الآن</span>
-              <span class="arrow">←</span>
-            </a>
-
-            <a href="#latest" class="btn btn-secondary"
-               data-ar="استعرض البلاغات" data-en="Browse reports">استعرض البلاغات</a>
-          </div>
-
-          <div class="hero-note">
-            <span class="note-icon">✓</span>
-            <span data-ar="خطوة بسيطة قد تعيد غرضاً ثميناً إلى صاحبه"
-                  data-en="A small step can return something valuable to its owner">
-              خطوة بسيطة قد تعيد غرضاً ثميناً إلى صاحبه
-            </span>
-          </div>
-
+    <!-- واجهة بحث وتصفح بأسلوب منصات الإعلانات المبوبة -->
+    <section class="market-hero" id="home">
+      <div class="container">
+        <div class="market-welcome">
+          <span class="market-kicker" data-ar="منصة المفقودات والموجودات في ليبيا" data-en="Libya Lost & Found">منصة المفقودات والموجودات في ليبيا</span>
+          <h1 data-ar="ابحث عن غرضك أو ساعد صاحبه في العثور عليه" data-en="Find your item or help its owner find it">ابحث عن غرضك أو ساعد صاحبه في العثور عليه</h1>
+          <p data-ar="تصفح البلاغات حسب نوع الغرض والمنطقة، أو أضف بلاغك ليصل إلى الأشخاص المناسبين." data-en="Browse reports by item category and area, or post a report to reach the right people.">تصفح البلاغات حسب نوع الغرض والمنطقة، أو أضف بلاغك ليصل إلى الأشخاص المناسبين.</p>
         </div>
 
-        <!-- الرسم التوضيحي -->
-        <div class="hero-art" aria-hidden="true">
-
-          <div class="art-circle art-circle-one"></div>
-          <div class="art-circle art-circle-two"></div>
-
-          <div class="art-main-card">
-            <div class="art-card-top">
-              <span class="art-card-label">LOST & FOUND</span>
-              <span class="art-card-dot"></span>
-            </div>
-
-            <div class="art-object">
-              <div class="object-handle"></div>
-              <div class="object-body">
-                <div class="object-line"></div>
-                <div class="object-lock"></div>
-              </div>
-            </div>
-
-            <div class="art-card-bottom">
-              <span data-ar="الأغراض تجد طريقها" data-en="Things find their way">الأغراض تجد طريقها</span>
-              <span class="art-check">✓</span>
-            </div>
+        <div class="market-search-panel">
+          <div class="market-search-field">
+            <span aria-hidden="true">⌕</span>
+            <input type="search" id="reportSearch"
+              placeholder="ما الغرض الذي تبحث عنه؟"
+              data-ar-placeholder="ما الغرض الذي تبحث عنه؟"
+              data-en-placeholder="What item are you looking for?"
+              aria-label="البحث في البلاغات">
           </div>
-
-          <div class="floating-card floating-card-top">
-            <span class="floating-icon">⌕</span>
-            <span data-ar="ابحث عن غرضك" data-en="Find your item">ابحث عن غرضك</span>
-          </div>
-
-          <div class="floating-card floating-card-bottom">
-            <span class="floating-icon success-icon">✓</span>
-            <span data-ar="ساعد الآخرين" data-en="Help others">ساعد الآخرين</span>
-          </div>
-
-          <span class="art-spark spark-one">✦</span>
-          <span class="art-spark spark-two">✧</span>
-          <span class="art-spark spark-three">✦</span>
-
+          <a href="report.html" class="market-add-button">
+            <span>＋</span>
+            <span data-ar="أضف بلاغاً" data-en="Post a report">أضف بلاغاً</span>
+          </a>
         </div>
 
+        <div class="market-shortcuts">
+          <button type="button" class="market-shortcut active" onclick="filterPublicItems('all')" data-ar="كل البلاغات" data-en="All reports">كل البلاغات</button>
+          <button type="button" class="market-shortcut" onclick="filterPublicItems('lost')" data-ar="أغراض مفقودة" data-en="Lost items">أغراض مفقودة</button>
+          <button type="button" class="market-shortcut" onclick="filterPublicItems('found')" data-ar="أغراض موجودة" data-en="Found items">أغراض موجودة</button>
+        </div>
       </div>
     </section>
 
-    <!-- خطوات الاستخدام -->
-    <section class="steps-section">
+    <section class="market-categories">
       <div class="container">
-
-        <div class="section-heading steps-heading">
-          <span class="section-kicker"
-                data-ar="كيف تعمل المنصة؟" data-en="HOW IT WORKS">كيف تعمل المنصة؟</span>
-          <h2 data-ar="ثلاث خطوات بسيطة" data-en="Three simple steps">ثلاث خطوات بسيطة</h2>
+        <div class="market-section-heading">
+          <div>
+            <span class="section-kicker" data-ar="تصفح بسهولة" data-en="BROWSE EASILY">تصفح بسهولة</span>
+            <h2 data-ar="الأقسام" data-en="Categories">الأقسام</h2>
+          </div>
+          <span class="market-hint" data-ar="اختر نوع الغرض لعرض بلاغاته" data-en="Choose an item type to see its reports">اختر نوع الغرض لعرض بلاغاته</span>
         </div>
-
-        <div class="steps-grid">
-
-          <div class="step-card">
-            <span class="step-number">01</span>
-            <div class="step-icon">＋</div>
-            <h3 data-ar="أنشئ بلاغاً" data-en="Create a report">أنشئ بلاغاً</h3>
-            <p data-ar="أضف تفاصيل الغرض المفقود أو الموجود ومكان العثور عليه."
-               data-en="Add details about the lost or found item and its location.">
-              أضف تفاصيل الغرض المفقود أو الموجود ومكان العثور عليه.
-            </p>
-          </div>
-
-          <div class="step-card">
-            <span class="step-number">02</span>
-            <div class="step-icon">⌕</div>
-            <h3 data-ar="ابحث وتصفح" data-en="Search and browse">ابحث وتصفح</h3>
-            <p data-ar="استعرض البلاغات واستخدم البحث للوصول إلى الغرض المطلوب."
-               data-en="Browse reports and use search to find the item you need.">
-              استعرض البلاغات واستخدم البحث للوصول إلى الغرض المطلوب.
-            </p>
-          </div>
-
-          <div class="step-card">
-            <span class="step-number">03</span>
-            <div class="step-icon">✓</div>
-            <h3 data-ar="تواصل واسترجع" data-en="Connect and return">تواصل واسترجع</h3>
-            <p data-ar="أرسل طلب استرجاع وساهم في إعادة الغرض إلى صاحبه."
-               data-en="Send a return request and help reunite an item with its owner.">
-              أرسل طلب استرجاع وساهم في إعادة الغرض إلى صاحبه.
-            </p>
-          </div>
-
+        <div id="categoryBrowse" class="category-browse">
+          <span class="market-category-empty" data-ar="جارٍ تحميل الأقسام..." data-en="Loading categories...">جارٍ تحميل الأقسام...</span>
         </div>
       </div>
     </section>
@@ -202,18 +115,6 @@
         </div>
 
         <div class="report-toolbar">
-
-          <div class="search-wrap">
-            <span class="search-icon">⌕</span>
-            <input
-              type="search"
-              id="reportSearch"
-              class="report-search"
-              placeholder="ابحث عن غرض أو موقع..."
-              data-ar-placeholder="ابحث عن غرض أو موقع..."
-              data-en-placeholder="Search for an item or location..."
-              aria-label="البحث في البلاغات">
-          </div>
 
           <div class="filter-buttons">
             <button type="button" class="filter-btn active"
