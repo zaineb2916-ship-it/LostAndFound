@@ -50,6 +50,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (searchInput) {
     searchInput.addEventListener("input", renderPublicItems);
+    searchInput.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        performReportSearch();
+      }
+    });
+  }
+  const searchButton = document.getElementById("searchSubmit");
+  if (searchButton) {
+    searchButton.addEventListener("click", performReportSearch);
   }
   ["categoryFilter", "locationFilter"].forEach(id => {
     const select = document.getElementById(id);
@@ -455,6 +465,12 @@ function renderCategoryBrowse() {
     });
     container.appendChild(tile);
   });
+}
+
+function performReportSearch() {
+  renderPublicItems();
+  const results = document.getElementById("latest");
+  if (results) results.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function renderPublicItems() {
