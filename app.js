@@ -35,6 +35,7 @@ function applyLanguage(lang) {
 
 document.addEventListener("DOMContentLoaded", () => {
   applyLanguage(currentLang());
+  setupMobileNavigation();
 
   const langButton = document.getElementById("langBtn");
 
@@ -635,3 +636,48 @@ async function logout() {
     location.href = "index.html";
   }
 }
+
+
+/* قائمة تنقل قابلة للفتح على الهواتف */
+function setupMobileNavigation() {
+  const header = document.querySelector(".topbar");
+  if (!header) return;
+
+  const nav = header.querySelector("nav");
+  if (!nav) return;
+
+  const host = header.querySelector(".nav-container") || header;
+  if (host.querySelector(".mobile-menu-toggle")) return;
+
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "mobile-menu-toggle";
+  toggle.setAttribute("aria-label", t("فتح القائمة", "Open menu"));
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.innerHTML = '<span aria-hidden="true">☰</span>';
+
+  toggle.addEventListener("click", () => {
+    const opened = host.classList.toggle("mobile-menu-open");
+    toggle.setAttribute("aria-expanded", String(opened));
+    toggle.setAttribute("aria-label", opened
+      ? t("إغلاق القائمة", "Close menu")
+      : t("فتح القائمة", "Open menu"));
+    toggle.innerHTML = opened
+      ? '<span aria-hidden="true">×</span>'
+      : '<span aria-hidden="true">☰</span>';
+  });
+
+  nav.addEventListener("click", event => {
+    if (event.target.closest("a")) {
+      host.classList.remove("mobile-menu-open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", t("فتح القائمة", "Open menu"));
+      toggle.innerHTML = '<span aria-hidden="true">☰</span>';
+    }
+  });
+
+  const brand = host.querySelector(".brand");
+  if (brand) brand.insertAdjacentElement("afterend", toggle);
+  else host.insertBefore(toggle, nav);
+}
+
