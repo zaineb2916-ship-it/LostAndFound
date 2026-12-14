@@ -2157,3 +2157,25 @@ body {
   .category-tile { min-height:88px; font-size:11px; }
   .category-tile-icon { width:34px; height:34px; font-size:20px; }
 }
+
+
+.market-search-field { flex-wrap: nowrap; }
+.market-search-button {
+  flex: 0 0 auto;
+  min-width: 76px;
+  min-height: 42px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--navy);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.market-search-button:hover { filter: brightness(1.12); }
+@media(max-width:700px) {
+  .market-search-field { flex-wrap: wrap; }
+  .market-search-button { width: 100%; }
+}
