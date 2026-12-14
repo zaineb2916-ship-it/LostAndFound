@@ -78,6 +78,46 @@
       </div>
     </section>
 
+ 
+    <!-- لوحة المهام الرئيسية -->
+    <section class="home-tasks" id="tasks">
+      <div class="container">
+        <div class="market-section-heading">
+          <div>
+            <span class="section-kicker" data-ar="ابدأ من هنا" data-en="GET STARTED">ابدأ من هنا</span>
+            <h2 data-ar="ماذا تريد أن تفعل؟" data-en="What would you like to do?">ماذا تريد أن تفعل؟</h2>
+          </div>
+          <span class="market-hint" data-ar="جميع الخدمات والأقسام في مكان واحد" data-en="All services in one place">جميع الخدمات والأقسام في مكان واحد</span>
+        </div>
+        <div class="home-task-grid">
+          <button type="button" class="home-task-card" onclick="filterPublicItems('lost'); document.getElementById('latest').scrollIntoView({behavior:'smooth'});">
+            <span class="home-task-icon"><span class="task-symbol">⌕</span></span>
+            <strong data-ar="أبحث عن غرض مفقود" data-en="Find a lost item">أبحث عن غرض مفقود</strong>
+            <small data-ar="تصفح بلاغات المفقودات" data-en="Browse lost item reports">تصفح بلاغات المفقودات</small>
+            <span class="home-task-action" data-ar="عرض المفقودات ←" data-en="View lost items →">عرض المفقودات ←</span>
+          </button>
+          <button type="button" class="home-task-card" onclick="filterPublicItems('found'); document.getElementById('latest').scrollIntoView({behavior:'smooth'});">
+            <span class="home-task-icon"><span class="task-symbol">✓</span></span>
+            <strong data-ar="عثرت على غرض" data-en="I found an item">عثرت على غرض</strong>
+            <small data-ar="تصفح بلاغات الموجودات" data-en="Browse found item reports">تصفح بلاغات الموجودات</small>
+            <span class="home-task-action" data-ar="عرض الموجودات ←" data-en="View found items →">عرض الموجودات ←</span>
+          </button>
+          <a class="home-task-card" href="report.html">
+            <span class="home-task-icon"><span class="task-symbol">＋</span></span>
+            <strong data-ar="أضف بلاغاً جديداً" data-en="Post a new report">أضف بلاغاً جديداً</strong>
+            <small data-ar="سجّل غرضاً مفقوداً أو موجوداً" data-en="Report a lost or found item">سجّل غرضاً مفقوداً أو موجوداً</small>
+            <span class="home-task-action" data-ar="ابدأ إضافة البلاغ ←" data-en="Create a report →">ابدأ إضافة البلاغ ←</span>
+          </a>
+          <a class="home-task-card" href="dashboard.html">
+            <span class="home-task-icon"><span class="task-symbol">▦</span></span>
+            <strong data-ar="إدارة بلاغاتي" data-en="Manage my reports">إدارة بلاغاتي</strong>
+            <small data-ar="تابع بلاغاتك وطلبات الاسترداد" data-en="Track reports and claims">تابع بلاغاتك وطلبات الاسترداد</small>
+            <span class="home-task-action" data-ar="فتح لوحة المستخدم ←" data-en="Open dashboard →">فتح لوحة المستخدم ←</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <section class="market-categories">
       <div class="container">
         <div class="market-section-heading">
